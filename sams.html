@@ -10,7 +10,7 @@
 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
 header{padding:20px 16px 8px;max-width:1200px;margin:0 auto}
 h1{margin:0 0 4px;font-size:26px}.sub{color:var(--mut);font-size:14px}
-.controls{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.controls{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .controls input{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);
 border-radius:10px;background:var(--card);color:var(--ink);font-size:15px}
 .controls button{padding:10px 14px;border:1px solid var(--line);border-radius:10px;
@@ -135,12 +135,11 @@ footer a{color:var(--accent)}
 </footer>
 <script>
 const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')],
-count=document.getElementById('count');let filter='all',sort='discount';
+count=document.getElementById('count');let sort='discount';
 const grid=document.querySelector('.grid'),orig=new Map(cards.map((c,i)=>[c,i]));
 function apply(){let n=0;const s=q.value.trim().toLowerCase();
 for(const c of cards){const okS=!s||c.dataset.t.includes(s);
-const okF=filter==='all'||c.dataset.f.split(' ').includes(filter);
-c.style.display=(okS&&okF)?'':'none';if(okS&&okF)n++}
+c.style.display=okS?'':'none';if(okS)n++}
 count.textContent=n+' of '+cards.length+' items';}
 function doSort(){const key={discount:c=>-(parseFloat(c.dataset.off)||0),
 newest:c=>-(Date.parse(c.dataset.seen||'2000-01-01')||0),
@@ -149,9 +148,6 @@ priceDesc:c=>-(parseFloat(c.dataset.price)||0)}[sort];
 [...cards].sort((a,b)=>key(a)-key(b)||orig.get(a)-orig.get(b))
 .forEach(c=>grid.appendChild(c));}
 q.addEventListener('input',apply);
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('on'));
-b.classList.add('on');filter=b.dataset.filter;apply()});
 document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{
 document.querySelectorAll('[data-sort]').forEach(x=>x.classList.remove('on'));
 b.classList.add('on');sort=b.dataset.sort;doSort();apply()});apply();
