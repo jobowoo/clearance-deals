@@ -36,11 +36,11 @@ font-size:12px;border-radius:6px;padding:2px 7px}
 footer{max-width:1200px;margin:0 auto;padding:0 16px 32px;color:var(--mut);font-size:13px}
 footer a{color:var(--accent)}
 </style></head><body>
-<header><h1>Sam&#x27;s Club Clearance Deals</h1><div class="sub">Concord, CA - updated Dec 23, 2026 - 128 in-stock items, biggest discount first</div></header>
+<header><h1>Sam&#x27;s Club Clearance Deals</h1><div class="sub">Concord, CA - updated Dec 23, 2026 - 128 in-stock items, newest first</div></header>
 <div class="controls"><input id="q" type="search" placeholder="Search items"></div>
 <div class="controls"><span class="sub">Sort:</span>
-<button data-sort="discount" class="on">Biggest discount</button>
-<button data-sort="newest">Newest</button>
+<button data-sort="discount">Biggest discount</button>
+<button data-sort="newest" class="on">Newest</button>
 <button data-sort="priceAsc">Price: low to high</button>
 <button data-sort="priceDesc">Price: high to low</button></div>
 <div class="controls"><span id="count" class="sub"></span></div>
@@ -178,7 +178,7 @@ footer a{color:var(--accent)}
 </footer>
 <script>
 const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')],
-count=document.getElementById('count');let sort='discount';
+count=document.getElementById('count');let sort='newest';
 const grid=document.querySelector('.grid'),orig=new Map(cards.map((c,i)=>[c,i]));
 function apply(){let n=0;const s=q.value.trim().toLowerCase();
 for(const c of cards){const okS=!s||c.dataset.t.includes(s);
@@ -193,5 +193,5 @@ priceDesc:c=>-(parseFloat(c.dataset.price)||0)}[sort];
 q.addEventListener('input',apply);
 document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{
 document.querySelectorAll('[data-sort]').forEach(x=>x.classList.remove('on'));
-b.classList.add('on');sort=b.dataset.sort;doSort();apply()});apply();
+b.classList.add('on');sort=b.dataset.sort;doSort();apply()});doSort();apply();
 </script></body></html>
